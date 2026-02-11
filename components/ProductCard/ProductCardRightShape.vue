@@ -15,6 +15,8 @@ defineProps({
 </template>
 
 <style lang="scss" scoped>
+@import "@/assets/styles/breakpoints";
+
 .product-card-right-shape {
     position: absolute;
     top: 0;
@@ -39,6 +41,12 @@ defineProps({
         background-repeat: no-repeat;
         transition: transform 0.6s ease;
         transform-origin: center;
+    }
+}
+
+@include mobile {
+    .product-card-right-shape {
+        clip-path: url(#clip-right-mobile); /* Используем мобильный clip-path */
     }
 }
 </style>

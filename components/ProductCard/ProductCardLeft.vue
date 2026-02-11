@@ -115,17 +115,14 @@ defineProps({
 @include mobile {
     .product-card-left {
         width: 100%;
-        flex: auto;
-        height: auto;
-        padding: 2rem 1.5rem;
-        padding-bottom: 2.5rem;
-        padding-right: 2.5rem;
-        clip-path: none;
-        border-radius: 2.5rem 2.5rem 0 0;
+        flex: none;
+        height: 9.875rem; /* 158px - высота верхней части */
+        padding: 0.5rem;
+        clip-path: url(#clip-left-mobile); /* Используем мобильный clip-path */
+        border-radius: 0; /* Убираем border-radius, так как используем clip-path */
 
         &__title {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
+            font-size: 0.875rem;
         }
     }
 }

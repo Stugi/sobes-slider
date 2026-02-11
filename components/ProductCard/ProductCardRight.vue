@@ -69,13 +69,11 @@ defineProps({
 
 @include mobile {
     .product-card-right {
+        justify-content: flex-start;
         width: 100%;
-        height: 16rem;
+        height: 8.25rem; /* 132px - высота нижней части */
         margin-left: 0;
-
-        :deep(.product-card-right-shape) {
-            border-radius: 0 0 2.5rem 2.5rem;
-        }
+        margin-top: -0.8125rem; /* -13px перекрытие частей, как в вашем SVG */
     }
 }
 </style>
