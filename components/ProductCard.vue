@@ -84,7 +84,8 @@ defineProps({
         }
 
         // Zoom эффект для изображения в правой части
-        :deep(.product-card-right-shape) {
+        // Увеличиваем псевдоэлемент ::before, сам контейнер остается неизменным
+        :deep(.product-card-right-shape::before) {
             transform: scale(1.15);
         }
     }

@@ -10,7 +10,7 @@ defineProps({
 <template>
     <div
         class="product-card-right-shape"
-        :style="{ backgroundImage: `url(${image})` }"
+        :style="{ '--bg-image': `url(${image})` }"
     ></div>
 </template>
 
@@ -22,11 +22,23 @@ defineProps({
     width: 100%;
     height: 100%;
     z-index: 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     clip-path: url(#clip-right);
-    transition: transform 0.6s ease;
-    transform-origin: center;
+    overflow: hidden;
+
+    // Псевдоэлемент для фонового изображения
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: var(--bg-image);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: transform 0.6s ease;
+        transform-origin: center;
+    }
 }
 </style>
