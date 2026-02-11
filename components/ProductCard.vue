@@ -31,9 +31,17 @@ defineProps({
     <!-- SVG для clip-path -->
     <svg width="0" height="0" style="position: absolute">
         <defs>
+            <!-- Левая часть -->
             <clipPath id="clip-left" clipPathUnits="objectBoundingBox">
                 <path
                     d="M0,0.128 C0,0.057 0.04,0 0.09,0 L0.945,0 C0.981,0 1.007,0.047 0.997,0.095 L0.848,0.942 C0.841,0.976 0.82,1 0.797,1 L0.09,1 C0.04,1 0,0.943 0,0.872 Z"
+                />
+            </clipPath>
+
+            <!-- Правая часть -->
+            <clipPath id="clip-right" clipPathUnits="objectBoundingBox">
+                <path
+                    d="M0.241,0.073 C0.252,0.03 0.292,0 0.338,0 L0.873,0 C0.941,0 0.996,0.057 0.996,0.128 L0.996,0.879 C0.996,0.95 0.941,1 0.873,1 L0.095,1 C0.047,1 0.011,0.955 0.023,0.91 L0.241,0.073 Z"
                 />
             </clipPath>
         </defs>

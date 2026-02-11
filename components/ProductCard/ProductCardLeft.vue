@@ -1,4 +1,6 @@
 <script setup>
+import ArrowRightIcon from "@/components/icons/ArrowRightIcon.vue";
+
 defineProps({
     tag: {
         type: String,
@@ -23,21 +25,7 @@ defineProps({
         </div>
         <div class="product-card-left__button-container">
             <button class="product-card-left__button" aria-label="Подробнее">
-                <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path
-                        d="M5 12H19M19 12L12 5M19 12L12 19"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
+                <ArrowRightIcon />
             </button>
         </div>
     </div>

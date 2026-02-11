@@ -2,6 +2,8 @@
 import { ref } from "vue";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Navigation, Pagination } from "swiper/modules";
+import ArrowLeftIcon from "@/components/icons/ArrowLeftIcon.vue";
+import ArrowRightIcon from "@/components/icons/ArrowRightIcon.vue";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -14,28 +16,28 @@ const slides = ref([
         title: "Сертификат на мебель в подарок",
         tag: "до 12 июня 2025",
         project: "Легион",
-        image: "/images/product-1.svg",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSdnHJ6bPpz3aw7PjlhN02U8ASQA5ogiOToQ&s",
     },
     {
         id: 2,
         title: "Выгодное предложение на старте продаж",
         tag: "до 12 июня 2025",
         project: "Полет",
-        image: "/images/product-2.svg",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSdnHJ6bPpz3aw7PjlhN02U8ASQA5ogiOToQ&s",
     },
     {
         id: 3,
         title: "Отделка в подарок при покупке",
         tag: "до 12 июня 2025",
         project: "Воскресенье",
-        image: "/images/product-3.svg",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSdnHJ6bPpz3aw7PjlhN02U8ASQA5ogiOToQ&s",
     },
     {
         id: 4,
         title: "Паркинг в подарок при покупке",
         tag: "до 12 июня 2025",
         project: "Легион",
-        image: "/images/product-4.svg",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSdnHJ6bPpz3aw7PjlhN02U8ASQA5ogiOToQ&s",
     },
 ]);
 </script>
@@ -83,38 +85,10 @@ const slides = ref([
 
             <!-- Навигация -->
             <button class="slider__nav-btn slider__nav-btn--prev">
-                <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path
-                        d="M19 12H5M5 12L12 19M5 12L12 5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
+                <ArrowLeftIcon />
             </button>
             <button class="slider__nav-btn slider__nav-btn--next">
-                <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path
-                        d="M5 12H19M19 12L12 5M19 12L12 19"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
+                <ArrowRightIcon />
             </button>
 
             <!-- Пагинация -->
