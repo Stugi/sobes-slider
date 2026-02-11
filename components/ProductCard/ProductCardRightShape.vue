@@ -24,6 +24,9 @@ defineProps({
     z-index: 0;
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     clip-path: url(#clip-right);
+    transition: transform 0.6s ease;
+    transform-origin: center;
 }
 </style>

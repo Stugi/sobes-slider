@@ -44,6 +44,7 @@ defineProps({
     height: 12.25rem;
     clip-path: url(#clip-left);
     z-index: 2;
+    transition: background-color 0.4s ease;
 
     &__container {
         display: flex;
@@ -70,6 +71,7 @@ defineProps({
         padding: 0.562rem 0.8rem;
         border-radius: 0.5rem;
         margin-bottom: 0.5rem;
+        transition: all 0.4s ease;
     }
 
     &__title {
@@ -80,6 +82,7 @@ defineProps({
         text-transform: uppercase;
         color: $color-text-primary;
         width: 100%;
+        transition: color 0.4s ease;
     }
 
     &__button {
@@ -96,8 +99,8 @@ defineProps({
         transition: all 0.3s ease; // TODO: add transition
 
         &:hover {
-            background-color: $color-blue;
-            color: $color-white;
+            background-color: $color-blue !important;
+            color: $color-white !important;
         }
 
         svg {

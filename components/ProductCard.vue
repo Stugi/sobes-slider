@@ -61,7 +61,33 @@ defineProps({
     align-items: flex-end;
     width: 100%;
     height: 13rem;
-    transition: filter 0.3s ease;
+    cursor: pointer;
+
+    // Hover эффект для левой части - инверсия цветов
+    &:hover {
+        :deep(.product-card-left) {
+            background: $gradient-hover;
+
+            .product-card-left__tag {
+                background: $color-white;
+                color: $color-dark;
+            }
+
+            .product-card-left__title {
+                color: $color-white;
+            }
+
+            .product-card-left__button {
+                background-color: $color-white;
+                color: $color-dark;
+            }
+        }
+
+        // Zoom эффект для изображения в правой части
+        :deep(.product-card-right-shape) {
+            transform: scale(1.15);
+        }
+    }
 }
 
 @media (max-width: 1024px) {
