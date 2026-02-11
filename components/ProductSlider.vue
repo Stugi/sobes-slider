@@ -83,16 +83,16 @@ const slides = ref([
                 </SwiperSlide>
             </Swiper>
 
-            <!-- Навигация -->
-            <button class="slider__nav-btn slider__nav-btn--prev">
-                <ArrowLeftIcon />
-            </button>
-            <button class="slider__nav-btn slider__nav-btn--next">
-                <ArrowRightIcon />
-            </button>
-
-            <!-- Пагинация -->
-            <div class="slider__pagination"></div>
+            <!-- Навигация с пагинацией -->
+            <div class="slider__navigation">
+                <button class="slider__nav-btn slider__nav-btn--prev">
+                    <ArrowLeftIcon />
+                </button>
+                <div class="slider__pagination"></div>
+                <button class="slider__nav-btn slider__nav-btn--next">
+                    <ArrowRightIcon />
+                </button>
+            </div>
         </div>
     </section>
 </template>
@@ -113,7 +113,6 @@ const slides = ref([
     }
 
     &__swiper {
-        padding-bottom: 3.125rem; /* 50px под пагинацию */
         overflow: visible;
     }
 
@@ -122,69 +121,55 @@ const slides = ref([
         display: flex; /* Для растягивания контента внутри */
     }
 
-    &__nav-btn {
+    &__navigation {
         position: absolute;
-        top: 40%;
+        top: 50%;
+        right: 0;
         transform: translateY(-50%);
-        width: 4rem; /* 64px */
-        height: 4rem;
-        border: none;
-        border-radius: 50%;
-        /* Полупрозрачный темный фон + блюр, как на макете */
+        display: flex;
+        flex-direction: column;
+        gap: 0; /* 12px между кнопками */
+        z-index: 10;
+        padding: 0.3rem;
+        border-radius: 0.5rem;
         background-color: $color-nav-bg;
         backdrop-filter: blur(4px);
+    }
+
+    &__nav-btn {
+        width: 3.125rem; /* 56px */
+        height: 3.125rem;
+        border-radius: 0.75rem;
+        border: none;
+        background-color: transparent;
         color: $color-white;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        z-index: 10;
-        transition: background-color 0.3s ease;
+        border-top: 1px solid $color-white;
+        transition:
+            background-color 0.3s ease,
+            opacity 0.3s ease;
 
         svg {
             width: 1.5rem;
             height: 1.5rem;
         }
 
-        &:hover {
+        &:hover:not(.swiper-button-disabled) {
             background-color: $color-nav-bg-hover;
         }
 
-        &--prev {
-            left: 0;
-        }
-
-        &--next {
-            right: 0;
-        }
-
         &.swiper-button-disabled {
-            opacity: 0;
-            pointer-events: none;
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-top: none;
         }
     }
 
     &__pagination {
-        display: flex;
-        justify-content: center;
-        gap: 0.5rem; /* 8px */
-        margin-top: 0.625rem; /* 10px */
-
-        :deep(.swiper-pagination-bullet) {
-            width: 0.5rem;
-            height: 0.5rem;
-            background: $color-pagination-inactive;
-            opacity: 1;
-            border-radius: 50%;
-            margin: 0 !important;
-            transition: all 0.3s ease;
-        }
-
-        :deep(.swiper-pagination-bullet-active) {
-            background: $color-pagination-active;
-            width: 1.5rem; /* 24px */
-            border-radius: 0.25rem; /* 4px */
-        }
+        display: none; /* Скрываем стандартную пагинацию */
     }
 }
 
@@ -194,10 +179,6 @@ const slides = ref([
 
         &__wrapper {
             padding: 0 1.25rem; /* 20px */
-        }
-
-        &__nav-btn {
-            display: none;
         }
     }
 }
