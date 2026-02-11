@@ -41,6 +41,7 @@ defineProps({
         background-repeat: no-repeat;
         transition: transform 0.6s ease;
         transform-origin: center;
+        will-change: transform; /* Оптимизация производительности анимации */
     }
 }
 
