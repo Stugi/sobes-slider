@@ -124,8 +124,10 @@ const slides = ref([
 </template>
 
 <style lang="scss" scoped>
+@import "@/assets/styles/colors";
+
 .slider {
-    background-color: #ffffff;
+    background-color: $color-white;
     padding: 5rem 0; /* 80px */
     overflow: hidden;
 
@@ -155,9 +157,9 @@ const slides = ref([
         border: none;
         border-radius: 50%;
         /* Полупрозрачный темный фон + блюр, как на макете */
-        background-color: rgba(30, 30, 30, 0.4);
+        background-color: $color-nav-bg;
         backdrop-filter: blur(4px);
-        color: #ffffff;
+        color: $color-white;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -171,7 +173,7 @@ const slides = ref([
         }
 
         &:hover {
-            background-color: rgba(30, 30, 30, 0.7);
+            background-color: $color-nav-bg-hover;
         }
 
         &--prev {
@@ -197,7 +199,7 @@ const slides = ref([
         :deep(.swiper-pagination-bullet) {
             width: 0.5rem;
             height: 0.5rem;
-            background: #d1d5db;
+            background: $color-pagination-inactive;
             opacity: 1;
             border-radius: 50%;
             margin: 0 !important;
@@ -205,7 +207,7 @@ const slides = ref([
         }
 
         :deep(.swiper-pagination-bullet-active) {
-            background: #4b5563;
+            background: $color-pagination-active;
             width: 1.5rem; /* 24px */
             border-radius: 0.25rem; /* 4px */
         }
