@@ -1,0 +1,23 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA07A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFE4B5;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#skyGradient3)"/>
+  <rect x="50" y="250" width="320" height="310" fill="#D4A574"/>
+  <rect x="430" y="250" width="320" height="310" fill="#C69C6D"/>
+  <rect x="90" y="290" width="110" height="130" fill="#6BA3C8"/>
+  <rect x="230" y="290" width="110" height="130" fill="#6BA3C8"/>
+  <rect x="470" y="290" width="110" height="130" fill="#6BA3C8"/>
+  <rect x="610" y="290" width="110" height="130" fill="#6BA3C8"/>
+  <polygon points="50,250 210,150 370,250" fill="#8B4513"/>
+  <polygon points="430,250 590,150 750,250" fill="#8B4513"/>
+  <rect x="165" y="450" width="80" height="110" fill="#704214"/>
+  <rect x="545" y="450" width="80" height="110" fill="#704214"/>
+  <circle cx="700" cy="120" r="55" fill="#FFEC8B"/>
+  <rect x="0" y="520" width="800" height="80" fill="#98D98E"/>
+  <circle cx="150" cy="545" r="22" fill="#5D8E3E"/>
+  <circle cx="650" cy="540" r="28" fill="#5D8E3E"/>
+</svg>
