@@ -47,7 +47,7 @@ const slides = ref([
         <div class="slider__wrapper">
             <Swiper
                 :modules="modules"
-                :slides-per-view="1"
+                :slides-per-view="'auto'"
                 :space-between="20"
                 :navigation="{
                     nextEl: '.slider__nav-btn--next',
@@ -56,16 +56,6 @@ const slides = ref([
                 :pagination="{
                     el: '.slider__pagination',
                     clickable: true,
-                }"
-                :breakpoints="{
-                    768: {
-                        slidesPerView: 2,
-                        spaceBetween: 20,
-                    },
-                    1280: {
-                        slidesPerView: 3,
-                        spaceBetween: 30, // ~48px
-                    },
                 }"
                 class="slider__swiper"
             >
@@ -99,6 +89,7 @@ const slides = ref([
 
 <style lang="scss" scoped>
 @import "@/assets/styles/colors";
+@import "@/assets/styles/breakpoints";
 
 .slider {
     background-color: $color-white;
@@ -117,8 +108,8 @@ const slides = ref([
     }
 
     &__slide {
-        height: auto; /* Чтобы слайды были одинаковой высоты */
-        display: flex; /* Для растягивания контента внутри */
+        height: auto;
+        width: auto; /* Важно для slidesPerView: 'auto' */
     }
 
     &__navigation {
@@ -173,7 +164,23 @@ const slides = ref([
     }
 }
 
-@media (max-width: 768px) {
+@include desktop {
+    .slider {
+        &__navigation {
+            display: flex; /* Показываем навигацию только на desktop */
+        }
+    }
+}
+
+@include tablet {
+    .slider {
+        &__navigation {
+            display: none; /* Скрываем на планшетах */
+        }
+    }
+}
+
+@include mobile {
     .slider {
         padding: 2.5rem 0;
 

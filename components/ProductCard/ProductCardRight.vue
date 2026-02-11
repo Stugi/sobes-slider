@@ -28,6 +28,7 @@ defineProps({
 <style lang="scss" scoped>
 @import "@/assets/styles/colors";
 @import "@/assets/styles/fonts";
+@import "@/assets/styles/breakpoints";
 
 .product-card-right {
     flex: 1;
@@ -66,7 +67,7 @@ defineProps({
     }
 }
 
-@media (max-width: 1024px) {
+@include mobile {
     .product-card-right {
         width: 100%;
         height: 16rem;

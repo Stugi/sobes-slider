@@ -55,13 +55,15 @@ defineProps({
 
 <style lang="scss" scoped>
 @import "@/assets/styles/colors";
+@import "@/assets/styles/breakpoints";
 
 .product-card {
     display: flex;
     align-items: flex-end;
-    width: 100%;
+    width: 31.25rem; /* 500px - фиксированная ширина */
     height: 13rem;
     cursor: pointer;
+    flex-shrink: 0; /* Запрещаем сжатие */
 
     // Hover эффект для левой части - инверсия цветов
     &:hover {
@@ -91,8 +93,9 @@ defineProps({
     }
 }
 
-@media (max-width: 1024px) {
+@include mobile {
     .product-card {
+        width: 100%; /* На мобильных карточка на всю ширину */
         flex-direction: column;
         height: auto;
         align-items: flex-end;
